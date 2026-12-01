@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="./node_modules/@fontsource/gloock/files/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles/press.css" />
+    <!--page-metadata-->
+    <script>
+      try {
+        const theme = localStorage.getItem('portfolio-theme')
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <dialog id="press-intro" aria-label="Working Proof introduction">
+      <div class="press-line"><span>Aaditya Srivastava</span><button type="button" autofocus>Skip intro ↗</button></div>
+      <div class="press-impression">
+        <svg viewBox="0 0 560 335" aria-hidden="true" focusable="false">
+          <defs>
+            <pattern id="press-engraving" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(26)">
+              <rect width="7" height="7" fill="#13382e"/><path d="M1 0V7 M3 0V7" stroke="#f7efdb" stroke-width="1.3"/>
+            </pattern>
+            <path id="press-as" d="M42 312 C60 309 68 296 79 267 L166 43 L188 39 L275 269 C283 291 291 299 311 300 L310 309 L214 314 L214 305 C235 301 235 293 228 272 L211 224 Q172 222 117 230 L101 275 C94 296 98 304 119 305 L117 314 L42 320 Z M124 210 Q163 201 203 203 L165 99 Z M395 109 C386 78 366 57 338 57 C305 57 286 77 287 99 C288 125 316 135 345 144 C394 159 425 180 424 222 C423 273 379 310 322 312 C286 313 254 302 238 289 L249 232 L255 232 C261 272 284 295 322 294 C356 293 379 273 378 244 C376 216 350 202 316 192 C268 177 237 156 239 116 C241 71 282 36 338 36 C365 36 388 41 410 51 L400 108 Z"/>
+          </defs>
+          <path class="press-guides" opacity=".38" d="M0 57H560 M0 279H560 M114 24V309 M455 24V309"/>
+          <path class="press-cut" d="M72 45H60V57 M488 45H500V57 M60 279V291H72 M500 279V291H488 M8 164H38 M23 149V179 M522 164H552 M537 149V179"/>
+          <g transform="translate(64 -12) scale(.93)">
+            <use class="press-copper" href="#press-as"/><use class="press-face" href="#press-as"/>
+          </g>
+          <path class="press-autograph" pathLength="1" d="M94 295C187 269 268 293 341 272S438 248 475 252"/>
+        </svg>
+        <p class="press-title"><span>Working</span> <em>Proof</em></p>
+      </div>
+      <div class="press-line"><span>Software engineering</span><span>Chennai, India</span></div>
+    </dialog>
+    <script>
+      (() => {
+        const sheet = document.getElementById('press-intro')
+        const motion = matchMedia('(prefers-reduced-motion: reduce)')
+        try {
+          const seenInBrowser = document.cookie.split(';').some(cookie => cookie.trim() === 'wp-press-session=1')
+          const first = !seenInBrowser && !sessionStorage.getItem('wp-press-visit')
+          sessionStorage.setItem('wp-press-visit', '1')
+          if (!seenInBrowser) document.cookie = 'wp-press-session=1; Path=/; SameSite=Strict' + (location.protocol === 'https:' ? '; Secure' : '')
+          if (!first || motion.matches || location.pathname !== '/' || (location.hash && location.hash !== '#home')) return
+          sheet.showModal()
+        } catch { return }
+
+        const root = document.documentElement
+        root.dataset.signing = 'first'
+        root.dataset.pressing = ''
+        function finish(skip = false) {
+          if (!sheet.open) return
+          clearTimeout(deadline)
+          motion.removeEventListener('change', skipIntro)
+          window.removeEventListener('pagehide', skipIntro)
+          window.removeEventListener('hashchange', skipIntro)
+          if (skip) delete root.dataset.signing
+          delete root.dataset.pressing
+          sheet.close()
+        }
+        function skipIntro() { finish(true) }
+        let deadline = setTimeout(() => finish(), 1850)
+        sheet.onanimationstart = event => {
+          if (event.animationName === 'register-copper') {
+            clearTimeout(deadline)
+            deadline = setTimeout(() => finish(), 1850)
+          }
+        }
+        sheet.querySelector('button').onclick = skipIntro
+        sheet.oncancel = event => { event.preventDefault(); skipIntro() }
+        sheet.onanimationend = event => { if (event.animationName === 'lift-sheet') finish() }
+        motion.addEventListener('change', skipIntro)
+        window.addEventListener('pagehide', skipIntro)
+        window.addEventListener('hashchange', skipIntro)
+      })()
+    </script>
+    <div id="root"><!--page-content--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,71 @@
+.monogram {
+  --pointer-x: 0px;
+  --pointer-y: 0px;
+  --extrude-x: 40px;
+  --extrude-y: 30px;
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  isolation: isolate;
+}
+.sculpture-stage {
+  position: relative;
+  width: 100%;
+  background-image: radial-gradient(ellipse at center, #6486721a, transparent 65%);
+  perspective: 850px;
+}
+.sculpture-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(#aec4a83e .8px, transparent .95px) center / 15px 15px;
+  mask-image: radial-gradient(ellipse closest-side, #000 20%, transparent 100%);
+}
+.monogram-art { display: block; width: 100%; height: auto; overflow: visible; transform: rotateY(var(--yaw, 0deg)) rotateX(var(--pitch, 0deg)); }
+.construction-lines { stroke: #8ba38c; opacity: .43; stroke-width: .8; }
+.register-view { transform: translate(calc(var(--pointer-x) * .45), calc(var(--pointer-y) * .5)); }
+.ink-stratum {
+  transform: translate(calc((var(--extrude-x) + var(--scroll-depth, 0px) - var(--pointer-x) * 1.8) * var(--depth)), calc((var(--extrude-y) - var(--pointer-y) * 2.8) * var(--depth)));
+}
+.plate-a { transform: translate(calc(var(--pointer-x) * -.6), calc(var(--pointer-y) * -.6)); }
+.plate-s { transform: translate(calc(var(--pointer-x) * .9), calc(var(--pointer-y) * .9)); }
+.monogram[data-separated=yes] { --extrude-x: 58px; --extrude-y: 42px; }
+.monogram[data-separated=yes] .plate-a { transform: translate(-27px, -9px); }
+.monogram[data-separated=yes] .plate-s { transform: translate(15px, 7px); }
+.monogram figcaption { display: flex; margin-inline: auto; width: 87%; min-height: 44px; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #607b665c; }
+.plate-label, .ink-button { display: inline-flex; align-items: center; gap: 8px; font: 400 .8125rem/1.35 var(--font-mono); color: #d7dfc9; }
+.ink-swatches { position: relative; width: 19px; height: 12px; display: inline-block; }
+.ink-swatches::before, .ink-swatches::after { content: ''; position: absolute; width: 10px; height: 10px; top: 1px; border-radius: 50%; background: #b0c3a2; }
+.ink-swatches::after { left: 7px; background: #dbb77a; }
+.ink-button { min-height: 44px; background: transparent; border: 0; text-decoration: underline; text-underline-offset: .3em; padding: 0 0 0 8px; }
+.ink-button:hover, .ink-button[aria-pressed=true] { color: #f0ca86; }
+.tilt-hint { display: none; }
+@media (max-width: 699px) {
+  .monogram { max-width: 475px; justify-self: center; }
+}
+@media (max-width: 359px) {
+  .monogram figcaption { width: 97%; gap: 5px; }
+  .plate-label, .ink-button { gap: 5px; }
+}
+@media (min-width: 700px) {
+  .monogram { align-self: center; justify-self: center; max-width: 610px; }
+  .monogram figcaption { width: 80%; }
+}
+@media (min-width: 1080px) {
+  .monogram figcaption { max-width: 440px; }
+}
+@media (min-width: 1080px) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tilt-hint { display: inline; color: #bbc9b9; font: .8125rem/1.4 var(--font-mono); }
+}
+@property --scroll-depth { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@media (prefers-reduced-motion: no-preference) {
+  .ink-plate { transition: transform 250ms cubic-bezier(.2,.75,.2,1); }
+  .monogram[data-separated=yes] .ink-stratum { transition: transform 310ms cubic-bezier(.2,.75,.2,1); }
+  @supports (animation-timeline: view()) {
+    .signature { view-timeline-name: --frontispiece; }
+    .sculpture-stage { animation: open-plate linear both; animation-timeline: --frontispiece; animation-range: exit 0% exit 80%; }
+    @keyframes open-plate { from { --scroll-depth: 0px; } to { --scroll-depth: 25px; } }
+  }
+}

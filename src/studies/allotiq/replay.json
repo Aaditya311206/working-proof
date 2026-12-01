@@ -1,0 +1,222 @@
+{
+  "revision": "37adf74f5f9672d6637f308f4455755ccb0402f0",
+  "requests": [
+    {
+      "id": "coding",
+      "label": "Coding Club",
+      "headcount": 50,
+      "features": []
+    },
+    {
+      "id": "workshop",
+      "label": "Workshop",
+      "headcount": 55,
+      "features": [
+        "projector"
+      ]
+    },
+    {
+      "id": "ai",
+      "label": "AI Club",
+      "headcount": 100,
+      "features": [
+        "projector"
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "A",
+      "capacity": 120,
+      "features": [
+        "projector"
+      ]
+    },
+    {
+      "id": "B",
+      "capacity": 60,
+      "features": [
+        "projector"
+      ]
+    },
+    {
+      "id": "C",
+      "capacity": 80,
+      "features": []
+    }
+  ],
+  "weights": {
+    "capacityFit": 0.3,
+    "featureMatch": 0.1,
+    "proximity": 0.2,
+    "scarcity": 0.2,
+    "preference": 0.1,
+    "energy": 0.1
+  },
+  "scores": [
+    [
+      {
+        "capacityFit": 0.4166666666666667,
+        "featureMatch": 1,
+        "proximity": 0.5,
+        "scarcity": 0.41666666666666663,
+        "preference": 0,
+        "energy": 0,
+        "weights": {
+          "capacityFit": 0.3,
+          "featureMatch": 0.1,
+          "proximity": 0.2,
+          "scarcity": 0.2,
+          "preference": 0.1,
+          "energy": 0.1
+        },
+        "total": 40.83,
+        "wastedSeats": 70,
+        "notes": [
+          "70 seats wasted (120 capacity for 50)"
+        ]
+      },
+      {
+        "capacityFit": 0.8333333333333334,
+        "featureMatch": 1,
+        "proximity": 0.5,
+        "scarcity": 0.9444444444444444,
+        "preference": 0,
+        "energy": 0,
+        "weights": {
+          "capacityFit": 0.3,
+          "featureMatch": 0.1,
+          "proximity": 0.2,
+          "scarcity": 0.2,
+          "preference": 0.1,
+          "energy": 0.1
+        },
+        "total": 63.89,
+        "wastedSeats": 10,
+        "notes": [
+          "Tight fit: 60 seats, only 10 wasted"
+        ]
+      },
+      {
+        "capacityFit": 0.625,
+        "featureMatch": 1,
+        "proximity": 0.5,
+        "scarcity": 0.8125,
+        "preference": 0,
+        "energy": 0,
+        "weights": {
+          "capacityFit": 0.3,
+          "featureMatch": 0.1,
+          "proximity": 0.2,
+          "scarcity": 0.2,
+          "preference": 0.1,
+          "energy": 0.1
+        },
+        "total": 55,
+        "wastedSeats": 30,
+        "notes": [
+          "30 seats wasted (80 capacity for 50)"
+        ]
+      }
+    ],
+    [
+      {
+        "capacityFit": 0.4583333333333333,
+        "featureMatch": 1,
+        "proximity": 0.5,
+        "scarcity": 0.45833333333333337,
+        "preference": 0,
+        "energy": 0,
+        "weights": {
+          "capacityFit": 0.3,
+          "featureMatch": 0.1,
+          "proximity": 0.2,
+          "scarcity": 0.2,
+          "preference": 0.1,
+          "energy": 0.1
+        },
+        "total": 42.92,
+        "wastedSeats": 65,
+        "notes": [
+          "65 seats wasted (120 capacity for 55)"
+        ]
+      },
+      {
+        "capacityFit": 0.9166666666666666,
+        "featureMatch": 1,
+        "proximity": 0.5,
+        "scarcity": 0.9722222222222222,
+        "preference": 0,
+        "energy": 0,
+        "weights": {
+          "capacityFit": 0.3,
+          "featureMatch": 0.1,
+          "proximity": 0.2,
+          "scarcity": 0.2,
+          "preference": 0.1,
+          "energy": 0.1
+        },
+        "total": 66.94,
+        "wastedSeats": 5,
+        "notes": [
+          "Tight fit: 60 seats, only 5 wasted"
+        ]
+      },
+      null
+    ],
+    [
+      {
+        "capacityFit": 0.8333333333333334,
+        "featureMatch": 1,
+        "proximity": 0.5,
+        "scarcity": 0.8333333333333334,
+        "preference": 0,
+        "energy": 0,
+        "weights": {
+          "capacityFit": 0.3,
+          "featureMatch": 0.1,
+          "proximity": 0.2,
+          "scarcity": 0.2,
+          "preference": 0.1,
+          "energy": 0.1
+        },
+        "total": 61.67,
+        "wastedSeats": 20,
+        "notes": [
+          "20 seats wasted (120 capacity for 100)"
+        ]
+      },
+      null,
+      null
+    ]
+  ],
+  "solvers": {
+    "fcfs": {
+      "rooms": [
+        "B",
+        "A",
+        null
+      ],
+      "placed": 2,
+      "timedOut": false
+    },
+    "greedy": {
+      "rooms": [
+        "C",
+        "B",
+        "A"
+      ],
+      "placed": 3,
+      "timedOut": false
+    },
+    "bnb": {
+      "rooms": [
+        "C",
+        "B",
+        "A"
+      ],
+      "placed": 3,
+      "timedOut": false
+    }
+  }
+}

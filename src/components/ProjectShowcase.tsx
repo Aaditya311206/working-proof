@@ -1,0 +1,98 @@
+import { useId, useState } from 'react'
+import { GitBranch, Play, RotateCcw, TextQuote } from 'lucide-react'
+import { presentation } from '../content/presentation'
+import type { Project, Study } from '../content/types'
+import { projectPath } from '../routes'
+import { AssignmentDiagram } from '../studies/allotiq/AssignmentDiagram'
+import { solverNames } from '../studies/allotiq/replay'
+import type { AllocationFixture, Solver } from '../studies/allotiq/replay'
+import { priorityScore } from '../studies/echo/fixture'
+import { EvidenceFigure } from './EvidenceFigure'
+import { ExternalLink } from './ContactLinks'
+import { AllocatorPlate } from './AllocatorPlate'
+import { ArchitectureTrace } from './ArchitectureTrace'
+
+function AllocationPreview({ fixture }: { fixture: AllocationFixture }) {
+  const [solver, setSolver] = useState<Solver>('fcfs')
+  const groupName = useId()
+  const result = fixture.solvers[solver]
+  return <div className="mini-study allocation-mini">
+    <div className="bench-heading"><h4><GitBranch aria-hidden="true" size={16} />Compare solvers</h4><span className="mono">Fixture replay</span></div>
+    <fieldset className="solver-switch" data-needs-js>
+      <legend className="visually-hidden">Preview allocation method</legend>
+      {(Object.keys(solverNames) as Solver[]).map(key => <label key={key}><input type="radio" name={groupName} checked={solver === key} onChange={() => setSolver(key)} /><span>{solverNames[key]}</span></label>)}
+    </fieldset>
+    <AssignmentDiagram key={solver} fixture={fixture} assignments={result.rooms} compact />
+    <p className="mini-readout" aria-live="polite"><strong>{result.placed} of {fixture.requests.length} bookings placed.</strong>
+      <span className="visually-hidden">{fixture.requests.map((request, i) => request.label + ' — ' + (result.rooms[i] ? 'Room ' + result.rooms[i] : 'unplaced')).join('. ')}</span>
+    </p>
+  </div>
+}
+
+function EchoPreview({ fixture }: { fixture: Extract<Study, {kind:'feedback'}>['fixture'] }) {
+  const [stage, setStage] = useState(0)
+  const sample = fixture.samples.library
+  const [redactedStart, redactedEnd] = sample.redacted.split('[EMAIL]')
+  return <div className="mini-study echo-mini">
+    <div className="bench-heading"><h4>Trace a report</h4><span className="mono">Sample pipeline</span></div>
+    <svg className="signal-wave" viewBox="0 0 520 112" preserveAspectRatio="none" aria-hidden="true">
+      {Array.from({length:15},(_,r)=>{
+        const y=32+r*3
+        const bend=(r-7)*2+stage*5
+        return <path key={r} d={`M0 ${y} C70 ${y},74 ${y+13},106 ${y+7} S176 ${y-28+bend},215 ${y+5} S274 ${y+37-bend},312 ${y-4} S365 ${y-22+bend},408 ${y+1} S471 ${y-10},520 ${y}`}/>
+      })}
+    </svg>
+    <ol className="signal-track" aria-label="Selected pipeline stages">{['Intake', 'Redaction', 'Priority'].map((label, i) => <li key={label} aria-current={stage === i ? 'step' : undefined} data-complete={stage >= i}>{label}</li>)}</ol>
+    <div className="signal-output" aria-live="polite" aria-atomic="true">
+      {stage === 0 && <p>{sample.raw}</p>}
+      {stage === 1 && <p>{redactedStart}<mark>[EMAIL]</mark>{redactedEnd}</p>}
+      {stage === 2 && <p><strong>{priorityScore.toFixed(1)}</strong> Sample issue priority after clustering.</p>}
+    </div>
+    <button className="bench-action" type="button" data-needs-js onClick={() => setStage((stage + 1) % 3)}>{stage === 2 ? <RotateCcw size={14} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}{['Redact email', 'Trace to priority', 'Replay report'][stage]}</button>
+  </div>
+}
+
+function ClausePreview({ fixture }: { fixture: Extract<Study, {kind:'document'}>['fixture'] }) {
+  const [cue, setCue] = useState(0)
+  const line = Math.floor(cue/2)
+  const clause = fixture.clauses[line]
+  return <div className="mini-study clause-mini">
+    <div className="bench-heading"><h4><TextQuote size={16} aria-hidden="true" />Screening room</h4><span className="mono">Sample agreement</span></div>
+    <label className="clause-picker" data-needs-js>Source clause<select value={line} onChange={event => setCue(Number(event.target.value)*2)}>{fixture.clauses.map((item, i) => <option key={item.quote} value={i}>{item.topic}</option>)}</select></label>
+    <div className="clause-pair" data-focus={cue%2?'note':'source'} aria-live="polite" aria-atomic="true">
+      <blockquote>“{clause.quote}”</blockquote>
+      <p><span className="mono">Reading</span>{clause.note}</p>
+    </div>
+    <label className="film-seek" data-needs-js><span>Seek study cue</span><input type="range" min={0} max={fixture.clauses.length*2-1} value={cue} aria-valuetext={clause.topic+', '+(cue%2?'annotation':'source quotation')} onChange={e=>setCue(Number(e.target.value))}/><span>{cue+1} / {fixture.clauses.length*2}</span></label>
+  </div>
+}
+
+export function ProjectShowcase({ project }: { project: Project }) {
+  const { study } = project
+  const info = presentation[study.kind]
+  const image = project.evidence.find(item => item.kind === 'screenshot')
+  const CustomDemo = project.demo
+  return <article id={project.slug} aria-labelledby={project.slug + '-title'} className={'work-preview preview-' + study.kind + ' case-' + project.slug + (project.architecture?' has-architecture':'') + (!image?' without-capture':'')}>
+    {study.kind==='document' && <img className="screen-light" alt="" loading="lazy" width="760" height="507" src="/art/screen-light.webp"/>}
+    <header className="chapter-heading">
+      <p className="eyeline">{study.kind === 'static' ? project.categories[0] : info.field}</p>
+      <h3 id={project.slug + '-title'}><a href={projectPath(project.slug)}>{project.title}</a></h3>
+      <p className="chapter-question">{project.question}</p>
+      <p className="chapter-credit">{project.personalContribution}</p>
+    </header>
+    {study.kind === 'allocation' && <AllocatorPlate />}
+    {image && <div className="chapter-visual"><EvidenceFigure image={image} title={info.capture} host={new URL(project.liveUrl ?? image.url).hostname} diagram={study.kind} /></div>}
+    <div className="chapter-bench">
+      {CustomDemo ? <CustomDemo project={project}/> : <>
+      {study.kind === 'allocation' && <AllocationPreview fixture={study.fixture} />}
+      {study.kind === 'feedback' && <EchoPreview fixture={study.fixture} />}
+      {study.kind === 'document' && <ClausePreview fixture={study.fixture} />}
+      {project.architecture ? <ArchitectureTrace architecture={project.architecture} /> : study.kind === 'static' && <p>{study.reading}</p>}
+      </>}
+    </div>
+    <div className="chapter-links action-list">
+      <a className="solid-link" href={projectPath(project.slug)} aria-label={'Read case study, ' + project.title}>Read case study</a>
+      {project.sourceUrl && <ExternalLink href={project.sourceUrl}>Source code</ExternalLink>}{project.liveUrl && <ExternalLink href={project.liveUrl}>Live site</ExternalLink>}{project.status==='Local project' && <span className="mono">{project.status}{project.sourceName && ' · '+project.sourceName}</span>}
+    </div>
+  </article>
+}
