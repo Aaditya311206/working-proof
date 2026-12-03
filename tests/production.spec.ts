@@ -18,9 +18,11 @@ test.describe('JavaScript disabled', () => {
     await page.goto('/#contact')
     await expect(page.getByRole('link', { name: 'srivastavaaaditya3112@gmail.com' })).toBeVisible()
     await expect(page.locator('header').first().getByRole('link', { name: 'Résumé PDF' })).toBeVisible()
-    const response = await page.goto('/lost-route/')
-    expect(response?.status()).toBe(404)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found')
+    for (const path of ['/lost-route/', '/work/environmental-monitor/']) {
+      const response = await page.goto(path)
+      expect(response?.status()).toBe(404)
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found')
+    }
     expect((await page.request.get('/assets/missing.png')).status()).toBe(404)
   })
 })

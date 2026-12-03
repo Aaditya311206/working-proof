@@ -17,12 +17,12 @@ Working Proof is Aaditya Srivastava’s software engineering portfolio. Each fea
 | [Echo](src/studies/echo) | Follow sample campus feedback through redaction, moderation and prioritization. |
 | [LegalEase](src/studies/legalease) | Inspect sample clauses and their source quotations across PDF and OCR modes. |
 
-The homepage opens with an optional full-screen introduction and a lettering control that responds to keyboard, mouse and touch. It includes light and dark themes, reduced-motion support, a filterable three-project archive, and résumé and contact links. Direct case links and core study readings work with JavaScript disabled.
+The homepage opens with an optional full-screen introduction and a lettering control that responds to keyboard, mouse and touch. It includes light and dark themes, reduced-motion support, a filterable two-project archive, and résumé and contact links. Direct case links and core study readings work with JavaScript disabled.
 
 ## Architecture
 
 - React and TypeScript render the homepage and case templates. The typed catalog in `src/content/` drives project lists, navigation and prerendered case routes.
-- Vite builds the browser bundle and a build-time React entry. The prerender script writes the homepage, seven case pages and a dedicated 404 to `dist/`. React hydrates the static markup in the browser and loads detailed study modules on demand.
+- Vite builds the browser bundle and a build-time React entry. The prerender script writes the homepage, six case pages and a dedicated 404 to `dist/`. React hydrates the static markup in the browser and loads detailed study modules on demand.
 - CSS, SVG, Lucide icons and locally hosted Gloock, DM Sans and IBM Plex Mono provide typography, diagrams and motion. The portfolio demonstrations use local fixtures. Hosting requires neither a server process nor API keys.
 
 ## Run locally

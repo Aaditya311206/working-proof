@@ -13,17 +13,10 @@ const certificate = (id: string) => 'https://drive.google.com/file/d/' + id + '/
 
 export const experience = [
   {
+    id: 'brit',
     date: 'May–July 2026', role: 'Full Stack Intern',
     organisation: 'Department of Atomic Energy, Board of Radiation & Isotope Technology (BRIT)',
-    description: 'Built an Arduino Nano Every temperature and humidity monitor with automated SD logging and synchronization. Node.js and Express APIs supported live readings, historical filters, 30-minute trends, and Excel and PDF reports.',
-    flow: ['Sensor reading', 'SD log', 'Web report'],
-    links: [{ label: 'Completion letter', url: certificate('1SpWhKdvK8EoBF6taXacC9cxmCm0YSp3g') },
-      { label: 'Sensor project', url: profile.github + '/Temperature-and-Humidity-Sensor' }],
-  },
-  {
-    date: '2025–present', role: 'Technical Associate', organisation: 'Entrepreneurship Cell, SRM',
-    description: 'Led a team of 30+ developers building and maintaining web platforms for E-Cell initiatives. Guided implementation, debugging and deployment.',
-    links: [{ label: 'E-Cell Marketplace', url: profile.github + '/E-Cell-Marketplace' }],
+    description: 'Contributed to internal software development and supported reporting tasks.',
   },
 ]
 

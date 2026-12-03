@@ -83,9 +83,6 @@ html:not([data-interactive]) [data-needs-js] { display: none; }
 .experience-detail > p { font-size: 1.0625rem; }
 .experience-band a:hover, .contact-section a:hover { color: var(--brass); }
 .experience-detail .action-list { margin-top: 10px; }
-.sensor-flow { list-style: none; padding: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 0; margin: 15px 0 0; color: #e4c797; font: .8125rem/1.5 var(--font-mono); }
-.sensor-flow li { display: flex; align-items: center; }
-.sensor-flow li + li::before { content: ''; width: 19px; height: 1px; background: var(--night-rule); margin: 0 7px; }
 .profile-spread { display: grid; gap: 38px; padding-block: var(--space); }
 .profile-spread section > svg { color: var(--teal); margin-bottom: 13px; }
 .profile-spread h2 { margin-bottom: 20px; font-size: clamp(2rem, 3.5vw, 3.4rem); }

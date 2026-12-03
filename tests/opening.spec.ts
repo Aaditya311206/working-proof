@@ -29,7 +29,7 @@ test('direct entry at a project and reduced motion both bypass the signing seque
   await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Aaditya Srivastava')
 })
 
-test('the lettering can be inspected directly and the experience trace links to its evidence', async ({ page, isMobile }) => {
+test('the lettering can be inspected directly', async ({ page, isMobile }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/')
   const paper = page.locator('.proof-drawing')
@@ -42,9 +42,6 @@ test('the lettering can be inspected directly and the experience trace links to 
   else await page.mouse.move(x, y)
   await expect(page.getByRole('slider', { name: 'Compare drawn and inked lettering' })).toHaveValue('39')
   await expect(page.locator('.ink-layer')).toHaveCSS('animation-name', 'none')
-  await page.getByText('Trace a sensor reading', { exact: true }).click()
-  await page.getByRole('link', { name: 'Read the monitoring case' }).click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Environmental Monitor')
 })
 
 for (const skip of ['button', 'Escape'] as const) {

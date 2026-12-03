@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { GitFork, BookOpen, CircuitBoard, Layers } from 'lucide-react'
+import { BookOpen, CircuitBoard, Layers } from 'lucide-react'
 import { ContactLinks, ExternalLink, ResumeLink } from '../components/ContactLinks'
 import { Monogram } from '../components/Monogram'
 import { ProjectShowcase } from '../components/ProjectShowcase'
@@ -12,14 +12,10 @@ function Experience() {
   return <section id="experience" className="experience-band">
     <div className="shell">
       <header className="section-heading"><h2>Experience</h2><div className="action-list"><a className="action-link" href="#achievements">Recognition and credentials</a><ResumeLink /></div></header>
-      <div className="experience-list">{experience.map((item, index) => <article className="experience-row" id={index === 0 ? 'brit' : 'ecell'} key={item.organisation}>
-        <div className="experience-meta">{item.flow ? <CircuitBoard size={28} strokeWidth={1.2} aria-hidden="true" /> : <GitFork size={28} strokeWidth={1.2} aria-hidden="true" />}<p className="mono">{item.date}</p></div>
+      <div className="experience-list">{experience.map(item => <article className="experience-row" id={item.id} key={item.id}>
+        <div className="experience-meta"><CircuitBoard size={28} strokeWidth={1.2} aria-hidden="true" /><p className="mono">{item.date}</p></div>
         <div className="experience-title"><h3>{item.role}</h3><p>{item.organisation}</p></div>
-        <div className="experience-detail"><p>{item.description}</p>
-          {item.flow && <ol className="sensor-flow" aria-label="Sensor monitoring data path">{item.flow.map(step => <li key={step}>{step}</li>)}</ol>}
-          {item.flow && <details className="work-note"><summary>Trace a sensor reading</summary><p>The Arduino samples temperature and humidity. An SD card keeps the readings until synchronization. The dashboard exposes the history as trends and downloadable reports.</p><a href="/work/environmental-monitor/">Read the monitoring case</a></details>}
-          <div className="action-list">{item.links.map(link => <ExternalLink key={link.label} href={link.url}>{link.label}</ExternalLink>)}</div>
-        </div>
+        <div className="experience-detail"><p>{item.description}</p></div>
       </article>)}</div>
     </div>
   </section>

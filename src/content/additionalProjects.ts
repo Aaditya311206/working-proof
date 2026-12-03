@@ -38,14 +38,6 @@ const archive: ArchiveEntry[] = [
     tradeoff:'The result is an estimate from the model. Observing the real effect of a recommendation would require an experiment.'
   },
   {
-    slug:'environmental-monitor',title:'Environmental Monitor',repository:'Temperature-and-Humidity-Sensor',categories:['Systems Engineering','Full-Stack Development'],
-    sourcePath:'9a17e95e782ecbfbda907d6cb1a7011db149b0f6/arduinonanoevery.ino/arduinonanoevery.ino.ino',pipeline:['Sensor','SD log','Web report'],
-    question:'How does a sensor reading become a report?',summary:'An Arduino Nano Every logs temperature and humidity for BRIT. An Express service exposes live readings, filtered history and report exports.',
-    personalContribution:'I built the monitoring and reporting system during my BRIT internship.',technologies:['Arduino','Node.js','Express','SD storage'],
-    system:'The device logs readings to an SD card. The web service supports live observations, historical filters, 30-minute trends and Excel and PDF reports.',
-    tradeoff:'On-device logging preserves readings between synchronizations. The dashboard depends on data reaching the service.'
-  },
-  {
     slug:'focusify',title:'Focusify',repository:'Focusify',categories:['Full-Stack Development'],
     sourcePath:'50a6b0160b3bb6e81f6b970d218d88224a18123d/extension/background.js',pipeline:['Dashboard','Session','Browser rules'],
     question:'How do site restrictions follow a focus session?',summary:'A Chrome extension synchronizes timed focus sessions and site restrictions with an Express service and a React dashboard.',
