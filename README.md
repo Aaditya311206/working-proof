@@ -2,6 +2,8 @@
 
 Working Proof is Aaditya Srivastava’s software engineering portfolio. Each featured case pairs a technical decision with an interactive example, a personal contribution and supporting evidence.
 
+[Visit the live portfolio](https://aadityas.is-a.dev/)
+
 ![Desktop homepage with the interactive lettering and the Allotiq project selector](docs/screenshots/desktop-home.png)
 
 [View the mobile homepage](docs/screenshots/mobile-home.png) · [View an Allotiq application capture](public/media/allotiq/application-640.webp) · [Download the public résumé](public/aaditya-srivastava-resume.pdf)
@@ -54,4 +56,4 @@ The approved audit recorded 52 development passes and 56 production passes, with
 
 ## Hosting
 
-The Vercel settings use the Vite preset, Node.js 22.x, `npm ci`, `npm run build` and `dist`. Case routes use trailing slashes and static directory indexes. Hashed assets are cached for one year. Production canonical URLs use the Vercel production domain or the optional HTTPS `SITE_ORIGIN` override. A personal portfolio can use Vercel Hobby within the plan’s applicable usage limits.
+The Vercel settings use the Vite preset, Node.js 22.x, `npm ci`, `npm run build` and `dist`. Case routes use trailing slashes and static directory indexes. Hashed assets are cached for one year. Vercel builds use `https://aadityas.is-a.dev` for canonical URLs, social previews and the production sitemap. Set an HTTPS `SITE_ORIGIN` to override it for another deployment. A personal portfolio can use Vercel Hobby within the plan’s applicable usage limits.

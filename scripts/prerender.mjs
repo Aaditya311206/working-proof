@@ -12,7 +12,8 @@ for (const [tag, href] of template.matchAll(/<link rel="stylesheet"[^>]*href="(\
   const css = await readFile(join('dist', href.slice(1)), 'utf8')
   homeTemplate = homeTemplate.replace(tag, () => '<style>' + css + '</style>')
 }
-const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL
+const isVercelBuild = ['production', 'preview'].includes(process.env.VERCEL_ENV)
+const productionHost = isVercelBuild ? 'aadityas.is-a.dev' : process.env.VERCEL_PROJECT_PRODUCTION_URL
 const originInput = process.env.SITE_ORIGIN || (productionHost && 'https://' + productionHost)
 const site = originInput ? new URL(originInput) : null
 if (site && (!['http:', 'https:'].includes(site.protocol) || site.username || site.password || site.pathname !== '/' || site.search || site.hash)) {
