@@ -51,3 +51,62 @@ test('the local systems case and archive templates pass automated accessibility 
   }
 })
 
+
+
+test('each proof selection leads the showcases and stays in sync with the project index', async ({ page, isMobile }) => {
+  await page.goto('/')
+  const selector = page.getByLabel('Choose a project proof')
+  const index = page.getByRole('navigation', { name: 'Project index' })
+  const showcases = page.locator('.work-spread > article')
+  const slugs = selectedProjects.map(project => project.slug)
+
+  for (const project of selectedProjects) {
+    await selector.selectOption(project.slug)
+    await expect(showcases.first()).toHaveAttribute('id', project.slug)
+    await expect(index.getByRole('link', { name: project.title, exact: true })).toHaveAttribute('aria-current', 'location')
+    await expect(index.locator('[aria-current]')).toHaveCount(1)
+
+    const explore = page.getByRole('link', { name: 'Explore study, ' + project.title, exact: true })
+    await expect(explore).toHaveAttribute('href', '#' + project.slug)
+    if (isMobile) await explore.tap()
+    else await explore.press('Enter')
+    await expect.poll(() => new URL(page.url()).hash).toBe('#' + project.slug)
+    await expect(showcases.first()).toBeFocused()
+    await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto')
+    await expect.poll(() => showcases.first().evaluate(element => {
+      const top = element.getBoundingClientRect().top
+      const headerBottom = document.querySelector('.site-header')!.getBoundingClientRect().bottom
+      return top >= headerBottom && top <= headerBottom + 24
+    })).toBe(true)
+    expect(await showcases.evaluateAll(elements => elements.map(element => element.id))).toEqual(
+      [project.slug, ...slugs.filter(slug => slug !== project.slug)]
+    )
+  }
+
+  const lead = slugs.at(-1)
+  const other = selectedProjects[0]
+  await index.getByRole('link', { name: other.title, exact: true }).press('Enter')
+  await expect(selector).toHaveValue(other.slug)
+  await expect(index.getByRole('link', { name: other.title, exact: true })).toHaveAttribute('aria-current', 'location')
+  await expect(showcases.first()).toHaveAttribute('id', lead!)
+  await page.goBack()
+  await expect(selector).toHaveValue(lead!)
+
+  await page.goto('/#' + other.slug)
+  await expect(selector).toHaveValue(other.slug)
+  await expect(index.getByRole('link', { name: other.title, exact: true })).toHaveAttribute('aria-current', 'location')
+})
+
+test('project anchors scroll smoothly when motion is enabled', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/#projects')
+  const project = selectedProjects[1]
+  await page.getByLabel('Choose a project proof').selectOption(project.slug)
+  await page.getByRole('link', { name: 'Explore study, ' + project.title, exact: true }).press('Enter')
+  await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'smooth')
+  await expect.poll(() => page.getByRole('article', { name: project.title, exact: true }).evaluate(element => {
+    const top = element.getBoundingClientRect().top
+    const headerBottom = document.querySelector('.site-header')!.getBoundingClientRect().bottom
+    return top >= headerBottom && top <= headerBottom + 24
+  })).toBe(true)
+})

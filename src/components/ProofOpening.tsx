@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type PointerEvent } from 'react'
+import { useId, useRef, type PointerEvent } from 'react'
 import { ArrowDown, Check, ChevronsLeftRight } from 'lucide-react'
 import { lettering } from '../content/lettering'
 import { profile } from '../content/profile'
@@ -62,16 +62,22 @@ function Imprint() {
   </div>
 }
 
-function ProofIndex() {
-  const [index,setIndex]=useState(0)
-  const current=selectedProjects[index]
+interface ProjectProofSelection {
+  selectedSlug: string
+  onSelectProject: (slug: string) => void
+}
+
+function ProofIndex({ selectedSlug, onSelectProject }: ProjectProofSelection) {
+  const current = selectedProjects.find(project => project.slug === selectedSlug)
   if (!current) return null
   const proof=current.proof ?? {input:current.question, method:current.technologies[0], result:current.summary}
   return <div className="proof-index">
     <div className="shell index-layout">
       <div className="index-pick"><span className="index-label">Project proof</span>
         <label className="index-choice" data-needs-js><span className="visually-hidden">Choose a project proof</span>
-          <select value={index} onChange={event=>setIndex(Number(event.target.value))}>{selectedProjects.map((project,i)=><option value={i} key={project.slug}>{project.title}</option>)}</select>
+          <select value={selectedSlug} onChange={event => onSelectProject(event.target.value)}>
+            {selectedProjects.map(project => <option value={project.slug} key={project.slug}>{project.title}</option>)}
+          </select>
         </label><span className="static-proof-title">{current.title}</span>
       </div>
       <dl className="proof-route" aria-live="polite" aria-atomic="true">
@@ -83,7 +89,7 @@ function ProofIndex() {
   </div>
 }
 
-export function ProofOpening() {
+export function ProofOpening(selection: ProjectProofSelection) {
   return <section id="home" className="proof-opening" aria-label="Introduction">
     <div className="shell proof-sheet">
       <div className="opening-meta">
@@ -98,7 +104,7 @@ export function ProofOpening() {
         </div>
       </div>
     </div>
-    <ProofIndex/>
+    <ProofIndex {...selection} />
   </section>
 }
 

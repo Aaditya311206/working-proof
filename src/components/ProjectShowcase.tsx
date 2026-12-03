@@ -72,7 +72,7 @@ export function ProjectShowcase({ project }: { project: Project }) {
   const info = presentation[study.kind]
   const image = project.evidence.find(item => item.kind === 'screenshot')
   const CustomDemo = project.demo
-  return <article id={project.slug} aria-labelledby={project.slug + '-title'} className={'work-preview preview-' + study.kind + ' case-' + project.slug + (project.architecture?' has-architecture':'') + (!image?' without-capture':'')}>
+  return <article id={project.slug} tabIndex={-1} aria-labelledby={project.slug + '-title'} className={'work-preview preview-' + study.kind + ' case-' + project.slug + (project.architecture?' has-architecture':'') + (!image?' without-capture':'')}>
     {study.kind==='document' && <img className="screen-light" alt="" loading="lazy" width="760" height="507" src="/art/screen-light.webp"/>}
     <header className="chapter-heading">
       <p className="eyeline">{study.kind === 'static' ? project.categories[0] : info.field}</p>

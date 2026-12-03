@@ -9,7 +9,10 @@
 .work-heading h2 em,.archive-head em {color:var(--teal);font-weight:400}
 .project-index {column-gap:5px}
 .project-index a {color:var(--ink);padding:0 12px;text-decoration:none;border:1px solid var(--rule);border-radius:40px}
-.project-index a:hover {background:var(--ink);color:var(--paper)}
+.project-index a:hover,.project-index a[aria-current=location] {background:var(--ink);color:var(--paper)}
+@media (prefers-reduced-motion:no-preference) {
+ html:has(.work-spread > .work-preview:target) {scroll-behavior:smooth}
+}
 .work-spread {padding:0;display:grid;gap:clamp(28px,4.7vw,76px)}
 .work-preview {
   padding:var(--chapter-space);gap:24px var(--chapter-space);border:1px solid var(--rule);position:relative;

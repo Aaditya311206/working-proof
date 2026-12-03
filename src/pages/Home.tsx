@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { GitFork, BookOpen, CircuitBoard, Layers } from 'lucide-react'
 import { ContactLinks, ExternalLink, ResumeLink } from '../components/ContactLinks'
 import { Monogram } from '../components/Monogram'
@@ -25,13 +26,44 @@ function Experience() {
 }
 
 export function Home() {
+  const [selectedSlug, setSelectedSlug] = useState(selectedProjects[0]?.slug ?? '')
+  const [leadSlug, setLeadSlug] = useState(selectedSlug)
+
+  useEffect(() => {
+    const syncProjectHash = () => {
+      const slug = window.location.hash.slice(1)
+      if (selectedProjects.some(project => project.slug === slug)) setSelectedSlug(slug)
+    }
+    syncProjectHash()
+    window.addEventListener('hashchange', syncProjectHash)
+    return () => window.removeEventListener('hashchange', syncProjectHash)
+  }, [])
+
+  function selectProof(slug: string) {
+    setSelectedSlug(slug)
+    setLeadSlug(slug)
+  }
+
+  // Reorder on dropdown selection only, so anchor navigation and scrolling keep their positions.
+  const lead = selectedProjects.find(project => project.slug === leadSlug)
+  const showcases = lead ? [lead, ...selectedProjects.filter(project => project !== lead)] : selectedProjects
+
   return <>
-    <ProofOpening />
+    <ProofOpening selectedSlug={selectedSlug} onSelectProject={selectProof} />
     <section id="projects" className="shell projects-section" aria-labelledby="projects-title">
       <header className="work-heading"><h2 id="projects-title">Selected <em>work</em></h2>
-        <nav className="project-index" aria-label="Project index">{selectedProjects.map(project => <a href={'#' + project.slug} key={project.slug}>{project.title}</a>)}</nav>
+        <nav className="project-index" aria-label="Project index">
+          {selectedProjects.map(project => <a
+            key={project.slug}
+            href={'#' + project.slug}
+            aria-current={project.slug === selectedSlug ? 'location' : undefined}
+            onClick={event => {
+              if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) setSelectedSlug(project.slug)
+            }}
+          >{project.title}</a>)}
+        </nav>
       </header>
-      <div className="work-spread">{selectedProjects.map(project => <ProjectShowcase key={project.slug} project={project} />)}</div>
+      <div className="work-spread">{showcases.map(project => <ProjectShowcase key={project.slug} project={project} />)}</div>
     </section>
     <ProjectArchive />
     <Experience />
