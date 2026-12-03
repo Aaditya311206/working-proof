@@ -35,6 +35,15 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/aaditya-srivastava-resume.pdf",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"Aaditya-Srivastava-Resume.pdf\""
+        }
+      ]
     }
   ]
 }
