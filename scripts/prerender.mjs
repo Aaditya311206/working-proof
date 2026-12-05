@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import process from 'node:process'
 import { URL } from 'node:url'
-import { paths, renderPage } from '../work/prerender/entry-server.js'
+import { paths, renderPage, siteName } from '../work/prerender/entry-server.js'
 
 const template = await readFile('dist/index.html', 'utf8')
 // The opening can paint from the prerendered response while the interactive module downloads.
@@ -44,9 +44,11 @@ async function emit(pathname, file) {
     '<meta property="og:title" content="' + escape(page.title) + '">',
     '<meta property="og:description" content="' + escape(page.description) + '">',
     '<meta property="og:type" content="website">',
+    '<meta property="og:site_name" content="' + escape(siteName) + '">',
     '<meta property="og:image" content="' + escape(origin + '/social-card.png') + '">',
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
+    '<meta property="og:image:alt" content="' + escape(siteName + '’s software engineering portfolio') + '">',
     '<meta name="twitter:card" content="summary_large_image">',
     canonical && '<meta property="og:url" content="' + escape(canonical) + '">',
     canonical && '<link rel="canonical" href="' + escape(canonical) + '">',

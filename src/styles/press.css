@@ -1,4 +1,4 @@
-/* Loading screen: a launch. "working proof." rises over a drifting starfield while a dot-matrix
+/* Loading screen: a launch. The AS monogram rises over a drifting starfield while a dot-matrix
    countdown runs T-03 to T-00. At zero the rocket lifts off, the stars streak past, its orange
    plume fills the screen and the sheet lifts to show the page. Runs about 2.6s on each home load. */
 @property --t { syntax: '<integer>'; inherits: false; initial-value: 3; }

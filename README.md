@@ -1,6 +1,6 @@
-# Working Proof
+# Aaditya Srivastava
 
-Working Proof is Aaditya Srivastava’s software engineering portfolio. Each featured case pairs a technical decision with an interactive example, a personal contribution and supporting evidence.
+Aaditya Srivastava’s software engineering portfolio. Each featured case pairs a technical decision with an interactive example, a personal contribution and supporting evidence.
 
 [Visit the live portfolio](https://aadityas.is-a.dev/)
 

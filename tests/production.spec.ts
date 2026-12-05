@@ -8,6 +8,10 @@ test.describe('JavaScript disabled', () => {
     for (const [url, title] of [['/', 'Aaditya Srivastava'], ['/work/allotiq/', 'Allotiq'], ['/work/echo/', 'Echo'], ['/work/legalease/', 'LegalEase']]) {
       const response = await page.goto(url)
       expect(response?.status()).toBe(200)
+      const pageTitle = url === '/' ? title : title + ' | Aaditya Srivastava'
+      await expect(page).toHaveTitle(pageTitle)
+      await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', pageTitle)
+      await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', 'Aaditya Srivastava')
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)
       if (url !== '/') {
         await expect(page.getByText('My contribution.')).toBeVisible()

@@ -64,7 +64,7 @@ export default function App({ pathname }: { pathname: string }) {
     </main>
     <footer inert={menuOpen} className={'site-footer field-accent' + (route.kind === 'home' ? ' after-arch' : '')}>
       <div className="shell footer-links">
-        <span>Working Proof by {profile.name}</span>
+        <span>{profile.name}</span>
         <nav aria-label="Elsewhere"><a href={profile.github}>GitHub</a><a href={profile.linkedin}>LinkedIn</a><a href={route.kind === 'home' ? '#home' : '/#home'}>Back to top <ArrowUp size={15} strokeWidth={2} aria-hidden="true" /></a></nav>
       </div>
       <p className="footer-wordmark" aria-hidden="true">aaditya<span>∎</span></p>

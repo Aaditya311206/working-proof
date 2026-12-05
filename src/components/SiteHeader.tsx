@@ -122,7 +122,7 @@ export function SiteHeader({ home, caseSection, menuOpen, onMenuToggle }: {
     <a className="skip-link" inert={menuOpen} href="#main">Skip to content</a>
     <header className="site-header">
       <div className="dock">
-        <a className="dock-brand" inert={menuOpen} href={base + '#home'} aria-label="Working Proof home, Aaditya Srivastava">
+        <a className="dock-brand" inert={menuOpen} href={base + '#home'} aria-label={profile.name + ' home'}>
           <span className="dock-brand-name">aaditya</span><span className="brand-qed" aria-hidden="true">∎</span>
         </a>
         <span className="dock-now" aria-hidden="true" key={now.num}>

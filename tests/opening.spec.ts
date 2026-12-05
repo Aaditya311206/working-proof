@@ -9,7 +9,7 @@ test('the work link and case return navigate without repeating the launch', asyn
   await opening.getByRole('link', { name: 'See selected work' }).click()
   await expect(page).toHaveURL(/#projects$/)
   await page.goto('/work/contextos/')
-  await page.getByRole('link', { name: 'Working Proof home, Aaditya Srivastava' }).click()
+  await page.getByRole('link', { name: 'Aaditya Srivastava home' }).click()
   await expect(page).toHaveURL(/\/#home$/)
   await expect(page.locator('#press-intro')).not.toHaveAttribute('open', '')
   await expect(opening.locator('.opening-foot')).toHaveCSS('animation-name', 'none')
