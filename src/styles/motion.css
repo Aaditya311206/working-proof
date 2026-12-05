@@ -1,0 +1,56 @@
+/* Motion layer: Lenis, the slot reel, the cursor and the hover wiggles. */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+
+/* "i build ...": a slot reel. A static stack of stickers until motion.ts makes it a reel. */
+.statement { padding-block: var(--section); overflow-x: clip; }
+.statement-stage { display: grid; justify-items: center; gap: var(--space-4); width: min(1380px, calc(100% - 2 * var(--margin))); margin-inline: auto; text-align: center; }
+.statement-lead { font: 800 clamp(3.5rem, 12vw, 11rem)/.85 var(--font-display); letter-spacing: -.06em; }
+.statement-window { width: 100%; font-size: min(5.6vw, 5.4rem); }
+.statement-reel { display: grid; justify-items: center; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.statement-reel li { font: 800 1em/1 var(--font-accent); letter-spacing: -.05em; white-space: nowrap; }
+.statement-reel span { display: inline-block; padding: .08em .32em .16em; border-radius: .18em; rotate: -2deg; }
+.statement-reel li:nth-child(even) span { rotate: 2deg; }
+.statement-reel [data-tone=accent] span { background: var(--accent); color: var(--on-accent); }
+.statement-reel [data-tone=paper] span { background: var(--paper); color: var(--on-paper); }
+.statement-reel [data-tone=block] span { background: var(--block); color: #f3ede4; }
+.statement-reel [data-tone=outline] span { color: var(--rust); -webkit-text-fill-color: transparent; -webkit-text-stroke: 2px var(--rust); }
+.statement-count { display: none; align-items: center; font: 900 1.75rem/1 var(--font-dots); color: var(--ink-dim); background-color: var(--ground); }
+.statement-now { color: var(--ink); }
+.statement-qed { display: inline-block; width: 18px; height: 18px; margin-left: 12px; overflow: hidden; background: var(--accent); color: transparent; }
+.statement.is-reel { padding-block: 0; }
+.is-reel .statement-stage { min-height: 100vh; min-height: 100svh; align-content: center; }
+.is-reel .statement-window { height: 1.8em; overflow: clip; }
+.is-reel .statement-reel { gap: 0; }
+.is-reel .statement-reel li { display: flex; align-items: center; justify-content: center; height: 1.8em; }
+.is-reel .statement-count { display: flex; }
+
+/* Rocket cursor (fine pointers with motion only; motion.ts adds html.has-cursor). */
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+html.has-cursor :is(select, input[type=range]) { cursor: auto !important; }
+.cursor-trail, .cursor-rocket, .cursor-star, .cursor-label { position: fixed; z-index: 300; top: 0; left: 0; pointer-events: none; opacity: 0; transition: opacity .25s; }
+.cursor-trail { z-index: 299; width: 100vw; height: 100vh; }
+html[data-cursor-on] :is(.cursor-trail, .cursor-rocket, .cursor-star) { opacity: 1; }
+html[data-cursor=native] :is(.cursor-trail, .cursor-rocket, .cursor-star, .cursor-label) { opacity: 0; }
+.cursor-rocket { width: 24px; height: 48px; }
+.cursor-rocket svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.cr-flame { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(var(--f, .4)); animation: cr-flicker .12s steps(2) infinite alternate; }
+@keyframes cr-flicker { to { scale: .82 1; } }
+.cursor-star { width: 12px; height: 12px; margin: -6px 0 0 -6px; background: var(--accent); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); transition: opacity .25s, scale .4s var(--ease-spring), rotate .6s var(--ease-spring), background-color .2s; }
+html[data-cursor=link] .cursor-star { scale: 2.1; rotate: 45deg; background: var(--paper); }
+html[data-cursor-down] .cursor-star { scale: .6; }
+.cursor-label { margin: 16px 0 0 18px; padding: 6px 11px 8px; border-radius: var(--radius-pill); background: var(--accent); color: var(--on-accent); font: 800 .875rem/1 var(--font-accent); letter-spacing: -.03em; white-space: nowrap; rotate: -6deg; scale: .3; transition: opacity .2s, scale .45s var(--ease-spring); }
+html:is([data-cursor=open], [data-cursor=drag])[data-cursor-on] .cursor-label { opacity: 1; scale: 1; }
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .sticker:hover, .chapter-field:hover, .experience-date:hover, .archive-no:hover { animation: wiggle .5s var(--ease-spring); }
+  @keyframes wiggle { 25% { rotate: -6deg; } 50% { rotate: 5deg; } 75% { rotate: -3deg; } }
+}
+@media (max-width: 639px) {
+  .statement-window { font-size: 8.6vw; }
+  .statement-reel li { white-space: normal; line-height: .98; }
+  .statement-reel span { max-width: 11ch; }
+  .is-reel .statement-window, .is-reel .statement-reel li { height: 2.7em; }
+}

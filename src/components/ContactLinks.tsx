@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { Download, Copy } from 'lucide-react'
 import { profile } from '../content/profile'
 
-export function ResumeLink() {
-  return <a className="action-link resume-link" href={profile.resume} download={profile.resumeName}><Download size={15} aria-hidden="true" />Résumé PDF</a>
+export function ResumeLink({ inert }: { inert?: boolean }) {
+  return <a className="action-link resume-link" inert={inert} href={profile.resume} download={profile.resumeName}><Download size={15} aria-hidden="true" />Résumé PDF</a>
 }
 
 export function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {

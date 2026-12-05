@@ -5,7 +5,11 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig(({ isPreview }) => ({
   // Historical captures and audit builds contain independent HTML entry points.
-  optimizeDeps: { entries: ['index.html'] },
+  // gsap and lenis load through a dynamic import; pre-bundle them so the dev server
+  // never re-optimises and reloads the page mid-visit.
+  optimizeDeps: { entries: ['index.html'], include: ['gsap', 'gsap/ScrollTrigger', 'gsap/Draggable', 'lenis'] },
+  // The CSP allows fonts from 'self' only, so never inline them as data: URIs.
+  build: { assetsInlineLimit: (file: string) => file.endsWith('.woff2') ? false : undefined },
   server: { watch: { ignored: ['**/work/**'] } },
   appType: isPreview ? 'mpa' : 'spa',
   plugins: [react(), {

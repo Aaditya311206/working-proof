@@ -1,22 +1,39 @@
-import { useEffect, useState } from 'react'
-import { BookOpen, CircuitBoard, Layers } from 'lucide-react'
+import { useEffect, useState, type CSSProperties } from 'react'
+import { ArrowRight } from 'lucide-react'
 import { ContactLinks, ExternalLink, ResumeLink } from '../components/ContactLinks'
-import { Monogram } from '../components/Monogram'
 import { ProjectShowcase } from '../components/ProjectShowcase'
-import { selectedProjects } from '../content/projects'
+import { archiveProjects, selectedProjects } from '../content/projects'
 import { ProofOpening } from '../components/ProofOpening'
 import { ProjectArchive } from '../components/ProjectArchive'
+import { Headline } from '../components/Split'
+import { Odometer } from '../components/Odometer'
+import { SkillGraph } from '../components/SkillGraph'
+import { Timetable } from '../components/Timetable'
+import { Statement } from '../components/Statement'
 import { awards, experience, profile } from '../content/profile'
+
+const pad = (n: number) => String(n).padStart(2, '0')
+
+function Tally() {
+  const figures = [
+    [pad(selectedProjects.length), 'selected proofs, each one you can try'],
+    [pad(archiveProjects.length), 'more in the project archive'],
+    ['43', 'integration tests passed for ContextOS on Windows'],
+    ['2nd', 'place at the Vision2Web hackathon'],
+  ]
+  return <section className="tally field-accent" aria-label="At a glance">
+    <dl className="shell tally-grid" data-rise>{figures.map(([figure, label]) => <div key={label} data-lift><dt>{label}</dt><dd><Odometer value={figure} /></dd></div>)}</dl>
+  </section>
+}
 
 function Experience() {
   return <section id="experience" className="experience-band">
     <div className="shell">
-      <header className="section-heading"><h2>Experience</h2><div className="action-list"><a className="action-link" href="#achievements">Recognition and credentials</a><ResumeLink /></div></header>
-      <div className="experience-list">{experience.map(item => <article className="experience-row" id={item.id} key={item.id}>
-        <div className="experience-meta"><CircuitBoard size={28} strokeWidth={1.2} aria-hidden="true" /><p className="mono">{item.date}</p></div>
-        <div className="experience-title"><h3>{item.role}</h3><p>{item.organisation}</p></div>
+      <header className="section-heading" data-rise><Headline lead="experience," accent="booked by the month." /><div className="action-list" data-lift><a className="action-link" href="#achievements">Recognition and credentials</a><ResumeLink /></div><Timetable /></header>
+      <ol className="experience-list">{experience.map((item) => <li className="experience-row" id={item.id} key={item.organisation} data-rise>
+        <div className="experience-title"><h3>{item.role}</h3><p>{item.organisation}</p><p className="experience-date">{item.date}</p></div>
         <div className="experience-detail"><p>{item.description}</p></div>
-      </article>)}</div>
+      </li>)}</ol>
     </div>
   </section>
 }
@@ -40,15 +57,17 @@ export function Home() {
     setLeadSlug(slug)
   }
 
-  // Reorder on dropdown selection only, so anchor navigation and scrolling keep their positions.
+  // Reorder on a proof selection only, so anchor navigation and scrolling keep their positions.
   const lead = selectedProjects.find(project => project.slug === leadSlug)
   const showcases = lead ? [lead, ...selectedProjects.filter(project => project !== lead)] : selectedProjects
 
   return <>
     <ProofOpening selectedSlug={selectedSlug} onSelectProject={selectProof} />
-    <section id="projects" className="shell projects-section" aria-labelledby="projects-title">
-      <header className="work-heading"><h2 id="projects-title">Selected <em>work</em></h2>
-        <nav className="project-index" aria-label="Project index">
+    <Tally />
+    <Statement />
+    <section id="projects" className="projects-section" aria-labelledby="projects-title">
+      <header className="shell work-heading" data-rise><Headline id="projects-title" lead="selected work," accent="shown working." />
+        <nav className="project-index" aria-label="Project index" data-lift>
           {selectedProjects.map(project => <a
             key={project.slug}
             href={'#' + project.slug}
@@ -59,31 +78,47 @@ export function Home() {
           >{project.title}</a>)}
         </nav>
       </header>
-      <div className="work-spread">{showcases.map(project => <ProjectShowcase key={project.slug} project={project} />)}</div>
+      <div className="work-spread">{showcases.map((project, index) => <ProjectShowcase key={project.slug} project={project} number={selectedProjects.indexOf(project) + 1} field={(['ground', 'block', 'paper', 'ground'] as const)[index % 4]} />)}</div>
     </section>
     <ProjectArchive />
     <Experience />
-    <div className="shell profile-spread">
-      <section id="about" className="education">
-        <BookOpen size={25} strokeWidth={1.3} aria-hidden="true" /><h2>Education</h2><p>B.Tech in Computer Science Engineering<br/>SRM Institute of Science and Technology<br/>2024–2028</p><p className="grade"><strong>9.23</strong> CGPA</p>
-      </section>
-      <section id="skills" className="skills-section">
-        <Layers size={25} strokeWidth={1.3} aria-hidden="true" /><h2>Technical skills</h2>
-        <ul className="skill-proofs">{[
-          ['Systems','C17, TCP, threads, replication','contextos'],
-          ['Algorithms and data','TypeScript, SQL, PostgreSQL, constrained optimisation','allotiq'],
-          ['Backend and AI','Python, FastAPI, VADER, FastEmbed, semantic search','echo'],
-          ['Web applications','JavaScript, React, Node.js, Express, Supabase','legalease']
-        ].map(([domain,stack,slug])=><li key={slug}><a href={'/work/'+slug+'/'}><span><strong>{domain}</strong><small>{stack}</small></span><span className="skill-project">{selectedProjects.find(p=>p.slug===slug)?.title}</span></a></li>)}</ul>
-        <p className="skills-other">Java · C · C++ · Data structures · Operating systems</p>
-      </section>
+    <div className="profile-band field-block">
+      <div className="shell profile-spread">
+        <section id="about" className="education" data-rise>
+          <h2 className="visually-hidden">Education</h2>
+          <p className="grade"><strong>9.23</strong><span>CGPA, out of 10</span></p>
+          <div className="grade-ruler" aria-hidden="true" data-lift>{Array.from({ length: 11 }, (_, i) => <span key={i}>{i}</span>)}<i style={{ '--at': .923 } as CSSProperties} /></div>
+          <p className="degree">B.Tech in Computer Science Engineering<br />SRM Institute of Science and Technology<br />2024–2028</p>
+        </section>
+        <section id="skills" className="skills-section" data-rise>
+          <Headline lead="technical skills," accent="each with a proof." />
+          <SkillGraph />
+          <p className="skills-other">Also Java, C, C++, data structures and operating systems.</p>
+        </section>
+      </div>
     </div>
-    <section id="achievements" className="shell recognition editorial-row">
-      <h2>Recognition</h2>
-      <ul className="credentials">{awards.map(item => <li key={item.name}><ExternalLink href={item.url}>{item.name}</ExternalLink><span>{item.detail}</span></li>)}</ul>
+    <section id="achievements" className="recognition field-paper" data-rise>
+      <div className="shell">
+        <Headline lead="recognition," accent="pinned up." />
+        <p className="pin-hint" data-lift>Psst, they move. Grab one.</p>
+        <ul className="credentials" data-lift>{awards.map((item, i) => <li key={item.name} style={{ '--tilt': [-2.2, 1.6, -1, 2.4, -1.8][i % 5] + 'deg' } as CSSProperties}>
+          <span className="credential-mark">{item.mark}</span>
+          <ExternalLink href={item.url}>{item.name}</ExternalLink>
+          <span className="credential-detail">{item.detail}</span>
+        </li>)}</ul>
+      </div>
     </section>
-    <section id="contact" className="contact-section">
-      <div className="shell contact-layout"><div className="contact-copy"><p className="eyeline">Contact</p><h2>Get in <em>touch.</em></h2><a className="contact-internship" href={'mailto:'+profile.email+'?subject=Software%20engineering%20internship'}>Discuss an internship</a><ContactLinks /></div><div className="signature"><Monogram /></div></div>
+    <section id="contact" className="contact-section" aria-labelledby="contact-title">
+      <div className="arch field-accent" data-rise>
+        <div className="shell arch-inner">
+          <Headline id="contact-title" lead="seen enough?" accent="let’s talk." />
+          <p className="contact-lead" data-lift>I’m looking for a software engineering internship. The quickest way to reach me is email.</p>
+          <div className="contact-copy" data-lift>
+            <a className="contact-internship button-primary button-inverse" href={'mailto:' + profile.email + '?subject=Software%20engineering%20internship'}><span className="button-label">Discuss an internship</span><span className="button-disc"><ArrowRight size={16} strokeWidth={2} aria-hidden="true" /></span></a>
+            <ContactLinks />
+          </div>
+        </div>
+      </div>
     </section>
   </>
 }

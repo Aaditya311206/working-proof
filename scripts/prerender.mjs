@@ -60,8 +60,10 @@ async function emit(pathname, file) {
 await Promise.all([...paths.map(path => emit(path, path.slice(1) + 'index.html')), emit('/404.html', '404.html')])
 await writeFile('dist/robots.txt', (preview ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nAllow: /\n') +
   (origin && !preview ? 'Sitemap: ' + origin + '/sitemap.xml\n' : ''))
-const packages = ['@fontsource/dm-sans', '@fontsource/gloock', '@fontsource/ibm-plex-mono', 'react', 'react-dom', 'scheduler', 'lucide-react']
-const notices = await Promise.all(packages.map(async name => name + '\n\n' + await readFile(join('node_modules', name, 'LICENSE'), 'utf8')))
+const packages = ['@fontsource/bricolage-grotesque', '@fontsource/syne', '@fontsource/geist-mono', '@fontsource/host-grotesk', '@fontsource/doto', 'react', 'react-dom', 'scheduler', 'lucide-react']
+const notices = await Promise.all([...packages, 'lenis'].map(async name => name + '\n\n' + await readFile(join('node_modules', name, 'LICENSE'), 'utf8')))
+const gsap = JSON.parse(await readFile('node_modules/gsap/package.json', 'utf8'))
+notices.push('gsap\n\n' + gsap.license)
 await writeFile('dist/third-party-notices.txt', notices.join('\n\n'))
 if (origin && !preview) {
   const urls = paths.map(path => '<url><loc>' + escape(origin + path) + '</loc></url>').join('\n')

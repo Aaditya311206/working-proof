@@ -12,9 +12,9 @@ export default function Study({ fixture }: { fixture: AllocationFixture }) {
   const weights = Object.entries(weightNames) as [keyof AllocationFixture['weights'], string][]
   return <>
     <RoomList fixture={fixture} />
-    <fieldset className="choice-row"><legend>Allocation method</legend>
+    <fieldset className="choice-row"><legend>Allocation method</legend><div className="segments">
       {(Object.entries(solverNames) as [Solver, string][]).map(([value, label]) => <label key={value}><input type="radio" name="solver" checked={solver === value} onChange={() => setSolver(value)} />{label}</label>)}
-    </fieldset>
+    </div></fieldset>
     <div className="allocation-result" key={solver}>
       <div className="allocation-spread"><table className="assignment-table live-assignment">
         <thead><tr><th scope="col">Request</th><th scope="col">Requirement</th><th scope="col">Allocation</th></tr></thead>

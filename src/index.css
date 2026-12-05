@@ -1,7 +1,6 @@
 @import './styles/tokens.css';
 @import './styles/layout.css';
-@import './styles/studies.css';
 @import './styles/hero.css';
 @import './styles/showcase.css';
-@import './styles/hybrid.css';
-@import './styles/opening.css';
+@import './styles/studies.css';
+@import './styles/motion.css';

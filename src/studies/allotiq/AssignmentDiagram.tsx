@@ -4,7 +4,7 @@ export function AssignmentDiagram({ fixture, assignments, compact = false }: { f
   const lane = (index: number) => compact ? 41 + index * 36 : 63 + index * 47
   return <figure className="allocation-diagram" aria-hidden="true">
     <svg viewBox={compact ? '0 0 380 136' : '0 0 380 199'}>
-      <text x="0" y="18" className="diagram-guide">REQUEST</text><text x="380" y="18" textAnchor="end" className="diagram-guide">ROOM</text>
+      <text x="0" y="18" className="diagram-guide">Request</text><text x="380" y="18" textAnchor="end" className="diagram-guide">Room</text>
       {fixture.requests.map((request, index) => {
         const target = fixture.rooms.findIndex(room => room.id === assignments[index])
         const y = lane(index)

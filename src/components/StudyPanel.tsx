@@ -53,7 +53,7 @@ export function StudyPanel({ study }: { study: Study }) {
       observer.disconnect()
       void load(study).then(value => { if (alive) setDemo(value) }).catch(() => { if (alive) setFailed(true) })
     }
-    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) start() }, { rootMargin: '220px' })
+    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) start() }, { rootMargin: '120% 0px' })
     observer.observe(root.current)
     startRef.current = start
     setReady(true)

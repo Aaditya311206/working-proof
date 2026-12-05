@@ -21,9 +21,9 @@ export const experience = [
 ]
 
 export const awards = [
-  { name: 'Vision2Web Full Stack Hackathon', detail: 'Second place · 30 September 2026', url: certificate('1p-YprwSTJd7PU-L-pOqxlwyyuhiENmzd') },
-  { name: 'Programming in Java', detail: 'NPTEL Elite + Silver · IIT Kharagpur', url: certificate('1Rv41aFkSxE70fnuO6DJIoWMlV0bbj1kL') },
-  { name: 'Fundamentals of Object Oriented Programming', detail: 'NPTEL Elite + Silver · IIT Roorkee', url: certificate('1Iz1LEKpTFhtYyClyAWkDZv45cFxQuI7k') },
-  { name: 'Guidewire Devtrails', detail: 'Advanced to the second round', url: certificate('1TAnzdOfUu04UX64VtWi8Bt0R2ygs71VM') },
-  { name: 'Adobe India Hackathon', detail: 'Online assessment participant', url: certificate('1avoSgsKI-K0xktO2RasC4E6VT-V1VA6U') },
+  { name: 'Vision2Web Full Stack Hackathon', mark: '2nd', detail: 'Second place · 30 September 2026', url: certificate('1p-YprwSTJd7PU-L-pOqxlwyyuhiENmzd') },
+  { name: 'Programming in Java', mark: 'Elite', detail: 'NPTEL Elite + Silver · IIT Kharagpur', url: certificate('1Rv41aFkSxE70fnuO6DJIoWMlV0bbj1kL') },
+  { name: 'Fundamentals of Object Oriented Programming', mark: 'Elite', detail: 'NPTEL Elite + Silver · IIT Roorkee', url: certificate('1Iz1LEKpTFhtYyClyAWkDZv45cFxQuI7k') },
+  { name: 'Guidewire Devtrails', mark: 'Round 2', detail: 'Advanced to the second round', url: certificate('1TAnzdOfUu04UX64VtWi8Bt0R2ygs71VM') },
+  { name: 'Adobe India Hackathon', mark: 'Took part', detail: 'Online assessment participant', url: certificate('1avoSgsKI-K0xktO2RasC4E6VT-V1VA6U') },
 ]

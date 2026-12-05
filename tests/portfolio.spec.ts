@@ -11,22 +11,22 @@ test('recruiter navigation and original download are reachable', async ({ page }
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Aaditya Srivastava')
   await page.keyboard.press('Tab')
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused()
+  // The dock's rocket button opens the star map, which holds the primary navigation.
   const menu = page.locator('summary').filter({ hasText: 'Menu' })
-  if (await menu.isVisible()) {
-    await menu.press('Enter')
-    await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeVisible()
-    await page.keyboard.press('Escape')
-    await expect(menu).toBeFocused()
-    await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeHidden()
-  }
+  const map = page.getByRole('navigation', { name: 'Primary' })
+  await expect(menu).toBeVisible()
+  await menu.press('Enter')
+  await expect(map).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(menu).toBeFocused()
+  await expect(map).toBeHidden()
   await page.getByRole('link', { name: 'Selected work' }).click()
   await expect(page).toHaveURL(/#projects$/)
-  if (await menu.isVisible()) {
-    const bounds = await menu.boundingBox()
-    await page.touchscreen.tap(bounds!.x + bounds!.width / 2, bounds!.y + bounds!.height / 2)
-  }
-  await expect(page.getByRole('navigation', { name: (await menu.isVisible()) ? 'Mobile navigation' : 'Primary' }).getByRole('link', { name: 'Work' })).toHaveAttribute('aria-current', 'location')
-  if (await menu.isVisible()) await menu.click()
+  await expect(page.locator('.dock-now-title')).toHaveText('Work')
+  await menu.click()
+  await expect(map.getByRole('link', { name: 'Work' })).toHaveAttribute('aria-current', 'location')
+  await menu.click()
+  await expect(map).toBeHidden()
   await page.getByRole('link', { name: 'Read case study, Allotiq' }).click()
   await expect(page).toHaveURL(/\/work\/allotiq\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Allotiq')
@@ -41,19 +41,17 @@ test('recruiter navigation and original download are reachable', async ({ page }
   expect(errors).toEqual([])
 })
 
-test('theme persists and ink toggle works with reduced motion', async ({ page }) => {
+test('the dark ground is the only theme and the dock jumps through the star map', async ({ page }) => {
   await page.goto('/')
-  const ink = page.getByRole('button', { name: 'Separate inks' })
-  await ink.press('Enter')
-  await expect(page.getByRole('button', { name: 'Align inks' })).toHaveAttribute('aria-pressed', 'true')
-  await page.getByRole('button', { name: 'Align inks' }).press('Space')
-  await expect(ink).toHaveAttribute('aria-pressed', 'false')
-  const menu = page.locator('summary').filter({ hasText: 'Menu' })
-  if (await menu.isVisible()) await menu.click()
-  await page.getByRole('button', { name: 'Switch to dark theme' }).click()
-  await page.reload()
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(21, 35, 35)')
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(16, 14, 12)')
+  await expect(page.getByRole('button', { name: /theme/i })).toHaveCount(0)
+  await expect(page.locator('.dock-now-title')).toHaveText('Launchpad')
+  await page.locator('summary').filter({ hasText: 'Menu' }).click()
+  await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Skills' }).click()
+  await expect(page).toHaveURL(/#skills$/)
+  await expect(page.getByRole('navigation', { name: 'Primary' })).toBeHidden()
+  await expect(page.locator('.dock-now-title')).toHaveText('Skills')
+  await expect(page.locator('.dock-now-num')).toHaveText('04')
 })
 
 test('clipboard works and failure leaves a selectable email', async ({ page, context }) => {
@@ -70,13 +68,11 @@ test('clipboard works and failure leaves a selectable email', async ({ page, con
   await expect(address).toHaveCSS('user-select', 'auto')
 })
 
-test('blocked storage keeps theme controls usable', async ({ page }) => {
+test('blocked storage still renders the page and its controls', async ({ page }) => {
   await page.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('Unavailable') } }) })
   await page.goto('/')
-  const menu = page.locator('summary').filter({ hasText: 'Menu' })
-  if (await menu.isVisible()) await menu.click()
-  await page.getByRole('button', { name: 'Switch to dark theme' }).click()
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(21, 35, 35)')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Aaditya Srivastava')
+  await expect(page.getByRole('group', { name: 'Choose a project proof' }).getByRole('radio')).toHaveCount(4)
 })
 
 test('all pages fit at responsive boundaries', async ({ page }, info) => {
@@ -96,7 +92,7 @@ test('all pages fit at responsive boundaries', async ({ page }, info) => {
 })
 
 for (const url of ['/', '/work/allotiq/', '/work/echo/', '/work/legalease/']) {
-  test('axe in both themes at ' + url, async ({ page }) => {
+  test('axe at ' + url, async ({ page }) => {
     await page.goto(url)
     await page.evaluate(() => document.fonts.ready)
     for (const theme of ['light', 'dark']) {

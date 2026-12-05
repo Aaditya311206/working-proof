@@ -4,13 +4,9 @@ import { archiveProjects, selectedProjects } from '../src/content/projects'
 
 test('the proof index, archive and case routes follow the catalog', async ({page})=>{
   await page.goto('/')
-  const selector=page.getByLabel('Choose a project proof')
-  await expect(selector.locator('option')).toHaveCount(selectedProjects.length)
-  const lettering=page.getByRole('slider',{name:'Compare drawn and inked lettering'})
-  await lettering.focus()
-  await page.keyboard.press('ArrowLeft')
-  await expect(lettering).toHaveValue('75')
-  await selector.selectOption({label:'ContextOS'})
+  const selector=page.getByRole('group',{name:'Choose a project proof'})
+  await expect(selector.getByRole('radio')).toHaveCount(selectedProjects.length)
+  await selector.getByRole('radio',{name:'ContextOS'}).check()
   await page.getByRole('link',{name:'Explore study, ContextOS',exact:true}).click()
   await expect(page).toHaveURL(/#contextos$/)
   const context=page.locator('#contextos')
@@ -55,13 +51,13 @@ test('the local systems case and archive templates pass automated accessibility 
 
 test('each proof selection leads the showcases and stays in sync with the project index', async ({ page, isMobile }) => {
   await page.goto('/')
-  const selector = page.getByLabel('Choose a project proof')
+  const selector = page.getByRole('group', { name: 'Choose a project proof' })
   const index = page.getByRole('navigation', { name: 'Project index' })
   const showcases = page.locator('.work-spread > article')
   const slugs = selectedProjects.map(project => project.slug)
 
   for (const project of selectedProjects) {
-    await selector.selectOption(project.slug)
+    await selector.getByRole('radio', { name: project.title, exact: true }).check()
     await expect(showcases.first()).toHaveAttribute('id', project.slug)
     await expect(index.getByRole('link', { name: project.title, exact: true })).toHaveAttribute('aria-current', 'location')
     await expect(index.locator('[aria-current]')).toHaveCount(1)
@@ -75,8 +71,8 @@ test('each proof selection leads the showcases and stays in sync with the projec
     await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto')
     await expect.poll(() => showcases.first().evaluate(element => {
       const top = element.getBoundingClientRect().top
-      const headerBottom = document.querySelector('.site-header')!.getBoundingClientRect().bottom
-      return top >= headerBottom && top <= headerBottom + 24
+      const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) - 18
+      return top >= offset && top <= offset + 24
     })).toBe(true)
     expect(await showcases.evaluateAll(elements => elements.map(element => element.id))).toEqual(
       [project.slug, ...slugs.filter(slug => slug !== project.slug)]
@@ -86,14 +82,14 @@ test('each proof selection leads the showcases and stays in sync with the projec
   const lead = slugs.at(-1)
   const other = selectedProjects[0]
   await index.getByRole('link', { name: other.title, exact: true }).press('Enter')
-  await expect(selector).toHaveValue(other.slug)
+  await expect(selector.getByRole('radio', { name: other.title, exact: true })).toBeChecked()
   await expect(index.getByRole('link', { name: other.title, exact: true })).toHaveAttribute('aria-current', 'location')
   await expect(showcases.first()).toHaveAttribute('id', lead!)
   await page.goBack()
-  await expect(selector).toHaveValue(lead!)
+  await expect(selector.getByRole('radio', { name: selectedProjects.at(-1)!.title, exact: true })).toBeChecked()
 
   await page.goto('/#' + other.slug)
-  await expect(selector).toHaveValue(other.slug)
+  await expect(selector.getByRole('radio', { name: other.title, exact: true })).toBeChecked()
   await expect(index.getByRole('link', { name: other.title, exact: true })).toHaveAttribute('aria-current', 'location')
 })
 
@@ -101,12 +97,14 @@ test('project anchors scroll smoothly when motion is enabled', async ({ page }) 
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/#projects')
   const project = selectedProjects[1]
-  await page.getByLabel('Choose a project proof').selectOption(project.slug)
+  await page.getByRole('group', { name: 'Choose a project proof' }).getByRole('radio', { name: project.title, exact: true }).check()
   await page.getByRole('link', { name: 'Explore study, ' + project.title, exact: true }).press('Enter')
-  await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'smooth')
+  // With motion allowed, Lenis drives the glide and sets the hash when it lands.
+  await expect(page.locator('html')).toHaveClass(/\blenis\b/)
+  await expect(page).toHaveURL(new RegExp('#' + project.slug + '$'))
   await expect.poll(() => page.getByRole('article', { name: project.title, exact: true }).evaluate(element => {
     const top = element.getBoundingClientRect().top
-    const headerBottom = document.querySelector('.site-header')!.getBoundingClientRect().bottom
-    return top >= headerBottom && top <= headerBottom + 24
+    const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) - 18
+    return top >= offset && top <= offset + 24
   })).toBe(true)
 })

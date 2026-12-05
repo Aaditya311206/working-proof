@@ -45,9 +45,9 @@ export default function Study({ fixture }: { fixture: FeedbackFixture }) {
     history.replaceState(null, '', '#echo-' + fixture.stages[index].id)
   }
   return <>
-    <fieldset className="choice-row"><legend>Sample report</legend>
+    <fieldset className="choice-row"><legend>Sample report</legend><div className="segments">
       {(Object.keys(fixture.samples) as EchoSample[]).map(key => <label key={key}><input type="radio" name="sample" checked={key === sample} onChange={() => setSample(key)} />{fixture.samples[key].label}</label>)}
-    </fieldset>
+    </div></fieldset>
     <nav className="step-links" aria-label="Feedback stages">
       {fixture.stages.map((stage, i) => <a href={'#echo-' + stage.id} key={stage.id} aria-current={active === i ? 'step' : undefined} onClick={event => go(i, event)}>{stage.title}</a>)}
     </nav>

@@ -33,6 +33,7 @@ id_ed25519*
 
 # Private review material and local captures
 /CHECKPOINT.md
+/INTEGRATION_REPORT.md
 /DESIGN.md
 /FINAL_AUDIT.md
 /IMPLEMENTATION.md

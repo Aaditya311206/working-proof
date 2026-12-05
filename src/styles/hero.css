@@ -1,71 +1,108 @@
-.monogram {
-  --pointer-x: 0px;
-  --pointer-y: 0px;
-  --extrude-x: 40px;
-  --extrude-y: 30px;
-  position: relative;
-  min-width: 0;
-  width: 100%;
-  margin: 0;
-  isolation: isolate;
+/* The opening: the name, set huge, with a cluster of stickers in the gap beside it.
+   The proof card is the hero object: pick a project, read its proof. */
+.proof-opening { position: relative; isolation: isolate; overflow: clip; padding-block: clamp(24px, 3.5vw, 56px) clamp(56px, 7vw, 112px); }
+/* A soft rust glow sits behind the proof card: the only gradient on the page. */
+.proof-opening::before { content: ''; position: absolute; z-index: -1; right: -10%; bottom: -20%; width: 70%; height: 80%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 95, 46, .2), transparent); pointer-events: none; }
+
+
+.opening-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); container-type: inline-size; }
+
+.hero-name { margin-top: clamp(8px, 2vw, 32px); font-size: 19.4cqi; line-height: .8; letter-spacing: -.06em; text-transform: lowercase; }
+.hero-name .split-line { padding-bottom: .1em; margin-bottom: -.1em; }
+.hero-name .split-line + .split-line { margin-left: -.02em; }
+
+.opening-foot { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-content: start; }
+.hero-accent { margin: 0; }
+.sticker { display: inline-block; padding: .04em .3em .1em; border-radius: .16em; background: var(--accent); color: var(--on-accent); font: 800 clamp(1.5rem, 3.9cqi, 3.5rem)/1.05 var(--font-accent); letter-spacing: -.055em; transform: rotate(-2.5deg); transform-origin: left center; }
+@media (min-width: 480px) { .sticker { white-space: nowrap; } }
+.proof-count { font: 900 1.5rem/1 var(--font-dots); color: var(--ink); letter-spacing: .02em; }
+.opening-bio { max-width: 40ch; font-size: clamp(1.125rem, 1.6vw, 1.35rem); line-height: 1.45; color: var(--ink-dim); text-wrap: pretty; }
+.opening-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: var(--space-2); }
+.personal-links { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.personal-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; font-size: 1rem; text-decoration: underline; text-decoration-color: var(--line-strong); }
+.personal-links .resume-link svg { display: none; }
+
+/* The proof card: paper, a 2px rule, the receipt strip and a stamp. */
+.proof-stack { position: relative; align-self: start; min-width: 0; }
+.proof-card { position: relative; border-color: var(--line); }
+.proof-card .receipt-body { display: grid; gap: var(--space-4); }
+.proof-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.proof-tabs label { position: relative; }
+.proof-tabs input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.proof-tabs span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: var(--rule) solid var(--line); border-radius: var(--radius-field); font-size: .9375rem; font-weight: 500; }
+.proof-tabs input:hover + span { border-color: var(--line-strong); }
+.proof-tabs input:checked + span { border-color: var(--accent); border-radius: var(--radius-pill); background: var(--accent); color: var(--on-accent); }
+.proof-tabs input:focus-visible + span { outline: 2px solid var(--rust); outline-offset: 2px; }
+.static-proof-title { font: 800 2rem/1 var(--font-display); letter-spacing: -.04em; }
+:root[data-interactive] .static-proof-title { display: none; }
+.proof-lines { display: grid; }
+.proof-lines > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: baseline; gap: 12px; padding-block: 12px; border-top: var(--rule) solid var(--line); }
+.proof-lines dt { font: 600 .9375rem/1.3 var(--font-sans); color: var(--ink-dim); }
+.proof-lines dd { font: 500 clamp(1.3rem, 2vw, 1.75rem)/1.15 var(--font-accent); letter-spacing: -.045em; }
+.proof-lines .therefore dt { font: 800 1.6rem/1 var(--font-display); color: var(--rust); letter-spacing: 0; }
+.proof-lines .therefore dd { font: 800 clamp(1.5rem, 2.3vw, 2rem)/1.05 var(--font-display); font-style: normal; letter-spacing: -.035em; }
+.proof-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: var(--rule) solid var(--line); }
+.open-proof { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: var(--radius-pill); background: var(--on-paper); color: var(--paper); font-weight: 600; font-size: .9375rem; white-space: nowrap; text-decoration: none; }
+.open-proof:hover { color: var(--on-accent); background: var(--accent); }
+.qed { display: block; width: 26px; height: 26px; background: var(--accent); }
+
+@media (min-width: 900px) {
+  .opening-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 112px); }
+  .hero-name { grid-column: 1 / -1; grid-row: 1; position: relative; z-index: 1; }
+  .opening-foot { padding-top: var(--space-3); }
+  .proof-stack { margin-top: var(--space-3); }
+  .proof-card { transform: rotate(-1.6deg); }
 }
-.sculpture-stage {
-  position: relative;
-  width: 100%;
-  background-image: radial-gradient(ellipse at center, #6486721a, transparent 65%);
-  perspective: 850px;
+@media (max-width: 899px) {
+  .hero-name { font-size: 21cqi; }
+  .proof-stack { margin-top: var(--space-5); }
 }
-.sculpture-stage::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(#aec4a83e .8px, transparent .95px) center / 15px 15px;
-  mask-image: radial-gradient(ellipse closest-side, #000 20%, transparent 100%);
+@media (max-width: 420px) {
+  .proof-lines > div { grid-template-columns: 4.6rem minmax(0, 1fr); }
+  .proof-card .receipt-body { padding: var(--space-3); }
+  .proof-tabs span { padding: 0 11px; font-size: .875rem; }
 }
-.monogram-art { display: block; width: 100%; height: auto; overflow: visible; transform: rotateY(var(--yaw, 0deg)) rotateX(var(--pitch, 0deg)); }
-.construction-lines { stroke: #8ba38c; opacity: .43; stroke-width: .8; }
-.register-view { transform: translate(calc(var(--pointer-x) * .45), calc(var(--pointer-y) * .5)); }
-.ink-stratum {
-  transform: translate(calc((var(--extrude-x) + var(--scroll-depth, 0px) - var(--pointer-x) * 1.8) * var(--depth)), calc((var(--extrude-y) - var(--pointer-y) * 2.8) * var(--depth)));
-}
-.plate-a { transform: translate(calc(var(--pointer-x) * -.6), calc(var(--pointer-y) * -.6)); }
-.plate-s { transform: translate(calc(var(--pointer-x) * .9), calc(var(--pointer-y) * .9)); }
-.monogram[data-separated=yes] { --extrude-x: 58px; --extrude-y: 42px; }
-.monogram[data-separated=yes] .plate-a { transform: translate(-27px, -9px); }
-.monogram[data-separated=yes] .plate-s { transform: translate(15px, 7px); }
-.monogram figcaption { display: flex; margin-inline: auto; width: 87%; min-height: 44px; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #607b665c; }
-.plate-label, .ink-button { display: inline-flex; align-items: center; gap: 8px; font: 400 .8125rem/1.35 var(--font-mono); color: #d7dfc9; }
-.ink-swatches { position: relative; width: 19px; height: 12px; display: inline-block; }
-.ink-swatches::before, .ink-swatches::after { content: ''; position: absolute; width: 10px; height: 10px; top: 1px; border-radius: 50%; background: #b0c3a2; }
-.ink-swatches::after { left: 7px; background: #dbb77a; }
-.ink-button { min-height: 44px; background: transparent; border: 0; text-decoration: underline; text-underline-offset: .3em; padding: 0 0 0 8px; }
-.ink-button:hover, .ink-button[aria-pressed=true] { color: #f0ca86; }
-.tilt-hint { display: none; }
-@media (max-width: 699px) {
-  .monogram { max-width: 475px; justify-self: center; }
-}
-@media (max-width: 359px) {
-  .monogram figcaption { width: 97%; gap: 5px; }
-  .plate-label, .ink-button { gap: 5px; }
-}
-@media (min-width: 700px) {
-  .monogram { align-self: center; justify-self: center; max-width: 610px; }
-  .monogram figcaption { width: 80%; }
-}
-@media (min-width: 1080px) {
-  .monogram figcaption { max-width: 440px; }
-}
-@media (min-width: 1080px) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .tilt-hint { display: inline; color: #bbc9b9; font: .8125rem/1.4 var(--font-mono); }
-}
-@property --scroll-depth { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
 @media (prefers-reduced-motion: no-preference) {
-  .ink-plate { transition: transform 250ms cubic-bezier(.2,.75,.2,1); }
-  .monogram[data-separated=yes] .ink-stratum { transition: transform 310ms cubic-bezier(.2,.75,.2,1); }
-  @supports (animation-timeline: view()) {
-    .signature { view-timeline-name: --frontispiece; }
-    .sculpture-stage { animation: open-plate linear both; animation-timeline: --frontispiece; animation-range: exit 0% exit 80%; }
-    @keyframes open-plate { from { --scroll-depth: 0px; } to { --scroll-depth: 25px; } }
-  }
+  /* Arm the entrance before hydration. The launch sheet releases it on close. */
+  :root[data-signing] .hero-name .ch, .case-heading h1 .ch, .missing-page h1 .ch { animation: char-rise 1250ms var(--ease-settle) both; animation-delay: calc(var(--i) * 24ms + 80ms); }
+  :root[data-signing] .hero-name .ch { animation-delay: calc(var(--i) * 24ms); }
+  @keyframes char-rise { from { translate: 0 112%; } }
+  :root[data-signing] .hero-stickers, :root[data-signing] .opening-foot, :root[data-signing] .proof-stack { animation: hero-rise 800ms var(--ease-settle) both; }
+  :root[data-signing] .hero-stickers { animation-delay: .25s; }
+  :root[data-signing] .opening-foot { animation-delay: .35s; }
+  :root[data-signing] .proof-stack { animation-delay: .45s; }
+  :root[data-pressing] :is(.hero-name .ch, .hero-stickers, .opening-foot, .proof-stack) { animation-play-state: paused; }
+  @keyframes hero-rise { from { opacity: 0; translate: 0 22px; } }
+  /* A new proof writes itself in, then the stamp lands. */
+  :root[data-interactive] .proof-lines > div { animation: line-in 600ms var(--ease-settle) both; }
+  .proof-lines > div:nth-child(2) { animation-delay: 70ms; }
+  .proof-lines > div:nth-child(3) { animation-delay: 140ms; }
+  @keyframes line-in { from { opacity: 0; translate: 0 10px; } }
+  :root[data-interactive] .qed { animation: stamp 420ms var(--ease-spring) 320ms both; }
+  @keyframes stamp { from { transform: scale(0) rotate(-35deg); } }
+  .proof-tabs span { transition: border-radius 420ms var(--ease-spring), background-color var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast); }
+  .open-proof { transition: background-color var(--dur-fast), color var(--dur-fast); }
+}
+
+/* Stickers in the gap beside the name. */
+.hero-stickers { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+.spin-badge { position: relative; flex: none; display: grid; place-items: center; width: 104px; height: 104px; border-radius: 50%; background: var(--block); color: #f3ede4; text-decoration: none; }
+.spin-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: currentColor; font: 600 11px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.spin-badge > span { display: block; width: 22px; height: 22px; overflow: hidden; background: var(--accent); color: transparent; }
+.spin-badge:hover { color: #f3ede4; background: #155049; }
+.clock-sticker { display: grid; gap: 4px; margin: 0; padding: 12px 18px 14px; border-radius: var(--radius-sm); background: var(--paper); color: var(--on-paper); rotate: 3deg; }
+.clock-time { font: 900 clamp(2.4rem, 4.2cqi, 3.6rem)/1 var(--font-dots); letter-spacing: .02em; }
+.clock-time i { font-style: normal; }
+.clock-place { font-size: .875rem; font-weight: 600; color: #5c5248; }
+.tag-sticker { margin: 0; padding: 6px 14px 8px; border-radius: var(--radius-pill); background: var(--accent); color: var(--on-accent); font: 800 1.125rem/1 var(--font-accent); letter-spacing: -.04em; rotate: -8deg; }
+@media (min-width: 900px) {
+  .hero-stickers { grid-column: 2; grid-row: 1; justify-self: end; align-self: start; z-index: 2; display: block; width: min(100%, 400px); height: clamp(200px, 17cqi, 250px); margin-top: clamp(8px, 2vw, 32px); }
+  .spin-badge { position: absolute; left: 0; top: 0; width: clamp(120px, 11cqi, 150px); height: clamp(120px, 11cqi, 150px); }
+  .clock-sticker { position: absolute; right: 0; top: 26px; }
+  .tag-sticker { position: absolute; right: 36%; bottom: 8px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-interactive] .clock-time i { animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: .2; } }
 }

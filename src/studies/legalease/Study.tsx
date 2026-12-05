@@ -5,10 +5,10 @@ export default function Study({ fixture }: { fixture: DocumentFixture }) {
   const [mode, setMode] = useState<'pdf' | 'image'>('pdf')
   const [clause, setClause] = useState(0)
   return <>
-    <fieldset className="choice-row"><legend>Extraction method</legend>
+    <fieldset className="choice-row"><legend>Extraction method</legend><div className="segments">
       <label><input type="radio" name="extraction" checked={mode === 'pdf'} onChange={() => setMode('pdf')} />Text PDF</label>
       <label><input type="radio" name="extraction" checked={mode === 'image'} onChange={() => setMode('image')} />Image</label>
-    </fieldset>
+    </div></fieldset>
     <p className="document-pipeline" role="status">{fixture.extraction[mode]} → structured Gemini clause output</p>
     <div className="document-spread">
       <ol className="document-lines">{fixture.clauses.map((item, i) => <li key={item.quote}>
